@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "outDir": "./run",
+    "inlineSourceMap": false
+  },
+  "include": [
+    "app",
+    "config",
+    "typings",
+    "app.ts"
+  ]
+}

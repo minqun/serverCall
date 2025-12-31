@@ -1,0 +1,65 @@
+{
+  "name": "serverCall",
+  "version": "1.0.0",
+  "description": "admin server",
+  "private": true,
+  "egg": {
+    "typescript": true
+  },
+  "scripts": {
+    "start": "NODE_ENV=production eggctl start ./run --daemon --title=egg-server-serverCall",
+    "stop": "eggctl stop --title=egg-server-serverCall",
+    "dev": "egg-bin dev",
+    "test:local": "egg-bin test",
+    "pretest": "npm run clean && npm run lint -- --fix",
+    "test": "egg-bin test",
+    "preci": "npm run clean && npm run lint",
+    "ci": "egg-bin cov",
+    "postci": "npm run prepublishOnly && npm start && npm stop && npm run clean",
+    "lint": "eslint . --ext .ts --cache",
+    "tsc": "tsc",
+    "build": "tsc -p tsconfig.build.json",
+    "clean": "tsc -b --clean",
+    "prestart": "npm run clean && npm run build && cp -f ./.env.production ./run/.env.production && cp -f ./package.json ./run/package.json",
+    "prepublishOnly": "npm run clean && npm run tsc"
+  },
+  "dependencies": {
+    "@eggjs/scripts": "^4.0.0",
+    "@eggjs/tegg": "^3.5.2",
+    "@eggjs/tegg-aop-plugin": "^3.5.2",
+    "@eggjs/tegg-config": "^3.5.2",
+    "@eggjs/tegg-controller-plugin": "^3.5.2",
+    "@eggjs/tegg-eventbus-plugin": "^3.5.2",
+    "@eggjs/tegg-plugin": "^3.5.2",
+    "@eggjs/tegg-schedule-plugin": "^3.5.2",
+    "@eggjs/tracer": "^3.0.0",
+    "dotenv": "^17.2.3",
+    "egg": "^4.0.0",
+    "egg-sequelize": "^6.0.0",
+    "egg-swagger-doc": "^2.3.2",
+    "mysql2": "^3.16.0",
+    "sequelize": "^6.37.7",
+    "sqlite3": "^5.1.7"
+  },
+  "devDependencies": {
+    "@eggjs/bin": "7",
+    "@eggjs/mock": "6",
+    "@eggjs/tsconfig": "1",
+    "@types/mocha": "10",
+    "@types/node": "22",
+    "eslint": "8",
+    "eslint-config-egg": "14",
+    "eslint-plugin-jsdoc": "^61.5.0",
+    "eslint-plugin-node": "^11.1.0",
+    "typescript": "5"
+  },
+  "engines": {
+    "node": "20.18.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "author": "Comley",
+  "license": "MIT"
+}
